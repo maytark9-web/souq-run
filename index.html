@@ -215,24 +215,35 @@ function addRoadStrip(x,z,w,d){
   m.rotation.x=-Math.PI/2; m.position.set(x,0.01,z); world.add(m);
 }
 // main asphalt plate under the city
-var plate=new THREE.Mesh(new THREE.PlaneGeometry(400,400),M.road);
-plate.rotation.x=-Math.PI/2; plate.position.set(30,0,z0()); world.add(plate);
+var groundMat=new THREE.MeshLambertMaterial({color:0xa8a091});
+var plate=new THREE.Mesh(new THREE.PlaneGeometry(400,400),groundMat);
+plate.rotation.x=-Math.PI/2; plate.position.set(30,0.02,30); world.add(plate);
 function z0(){return 30;}
 
 // sidewalks + lane markings
+// dark asphalt strips for the streets
 ROADS.forEach(function(rx){
-  var sx=new THREE.Mesh(new THREE.BoxGeometry(ROADW+10,0.28,400),M.walk);
-  sx.position.set(rx,0.14,30); world.add(sx);
-  var sz=new THREE.Mesh(new THREE.BoxGeometry(400,0.28,ROADW+10),M.walk);
-  sz.position.set(30,0.14,rx); world.add(sz);
+  var sx=new THREE.Mesh(new THREE.PlaneGeometry(ROADW,420),M.road);
+  sx.rotation.x=-Math.PI/2; sx.position.set(rx,0.04,30); world.add(sx);
+  var sz=new THREE.Mesh(new THREE.PlaneGeometry(420,ROADW),M.road);
+  sz.rotation.x=-Math.PI/2; sz.position.set(30,0.045,rx); world.add(sz);
+});
+// kerbs along the street edges
+ROADS.forEach(function(rx){
+  [-1,1].forEach(function(sgn){
+    var kx=new THREE.Mesh(new THREE.BoxGeometry(1.6,0.24,420),M.walk);
+    kx.position.set(rx+sgn*(ROADW/2+0.8),0.12,30); world.add(kx);
+    var kz=new THREE.Mesh(new THREE.BoxGeometry(420,0.24,1.6),M.walk);
+    kz.position.set(30,0.12,rx+sgn*(ROADW/2+0.8)); world.add(kz);
+  });
 });
 // dashed centre lines
 for(var i=0;i<ROADS.length;i++){
   for(var d=-180;d<240;d+=12){
     var l1=new THREE.Mesh(new THREE.PlaneGeometry(0.5,6),M.line);
-    l1.rotation.x=-Math.PI/2; l1.position.set(ROADS[i],0.06,d); world.add(l1);
+    l1.rotation.x=-Math.PI/2; l1.position.set(ROADS[i],0.07,d); world.add(l1);
     var l2=new THREE.Mesh(new THREE.PlaneGeometry(6,0.5),M.line);
-    l2.rotation.x=-Math.PI/2; l2.position.set(d,0.06,ROADS[i]); world.add(l2);
+    l2.rotation.x=-Math.PI/2; l2.position.set(d,0.07,ROADS[i]); world.add(l2);
   }
 }
 
@@ -800,7 +811,7 @@ if('ontouchstart' in window||/touch=1/.test(location.search)){
   document.body.classList.add('touch');
 }
 
-window.__dbg={S:S,interact:interact,toggleRide:toggleRide,newOrder:newOrder,deliver:deliver};
+window.__dbg={S:S,interact:interact,toggleRide:toggleRide,newOrder:newOrder,deliver:deliver,scene:scene,world:world,buildings:buildings,camera:camera,plate:plate};
 
 requestAnimationFrame(frame);
 })();
