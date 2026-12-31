@@ -40,9 +40,11 @@
   #obj .t{font-size:12px;color:#9fb6c9}
   #obj .m{font-size:15px;font-weight:700}
   #dist{color:#7ee0a1;font-weight:700}
-  #toast{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);text-align:center;
-    font-size:clamp(17px,5vw,26px);font-weight:800;text-shadow:0 3px 12px rgba(0,0,0,.8);
-    opacity:0;transition:opacity .25s}
+  #toast{position:absolute;top:calc(env(safe-area-inset-top) + 124px);left:50%;transform:translateX(-50%);
+    text-align:center;white-space:nowrap;max-width:88vw;overflow:hidden;text-overflow:ellipsis;
+    font-size:13px;font-weight:700;color:#ffe6a8;background:rgba(10,16,22,.82);
+    border:1px solid rgba(255,208,90,.45);border-radius:20px;padding:7px 14px;
+    box-shadow:0 4px 14px rgba(0,0,0,.4);opacity:0;transition:opacity .25s}
   #toast.on{opacity:1}
   #heatWrap{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 168px);left:50%;transform:translateX(-50%);
     width:min(52vw,220px);height:9px;border-radius:9px;background:rgba(0,0,0,.5);overflow:hidden;
@@ -215,7 +217,7 @@ function addRoadStrip(x,z,w,d){
   m.rotation.x=-Math.PI/2; m.position.set(x,0.01,z); world.add(m);
 }
 // main asphalt plate under the city
-var groundMat=new THREE.MeshLambertMaterial({color:0xa8a091});
+var groundMat=new THREE.MeshLambertMaterial({color:0x93918a});
 var plate=new THREE.Mesh(new THREE.PlaneGeometry(400,400),groundMat);
 plate.rotation.x=-Math.PI/2; plate.position.set(30,0.02,30); world.add(plate);
 function z0(){return 30;}
@@ -281,10 +283,15 @@ for(var bi=0;bi<ROADS.length-1;bi++){
 }
 
 /* ---- roundabout with obelisk (Tahrir) ---- */
-var rb=new THREE.Mesh(new THREE.CylinderGeometry(24,24,0.4,40),M.grass);
-rb.position.set(0,0.2,0); world.add(rb);
-var rbInner=new THREE.Mesh(new THREE.CylinderGeometry(12,12,0.6,32),M.stone);
-rbInner.position.set(0,0.35,0); world.add(rbInner);
+// paved plaza around the cart, then the grass island on top of it
+var plaza=new THREE.Mesh(new THREE.CylinderGeometry(34,34,0.18,48),new THREE.MeshLambertMaterial({color:0xaaa79f}));
+plaza.position.set(0,0.11,0); world.add(plaza);
+var plazaRing=new THREE.Mesh(new THREE.RingGeometry(34,35.4,48),M.walk);
+plazaRing.rotation.x=-Math.PI/2; plazaRing.position.set(0,0.13,0); world.add(plazaRing);
+var rb=new THREE.Mesh(new THREE.CylinderGeometry(14,14,0.4,40),M.grass);
+rb.position.set(0,0.24,0); world.add(rb);
+var rbInner=new THREE.Mesh(new THREE.CylinderGeometry(7,7,0.6,32),M.stone);
+rbInner.position.set(0,0.4,0); world.add(rbInner);
 var obelisk=new THREE.Mesh(new THREE.CylinderGeometry(1.5,2.1,26,4),M.stone);
 obelisk.position.set(0,13.4,0); obelisk.rotation.y=Math.PI/4; world.add(obelisk);
 var obTip=new THREE.Mesh(new THREE.ConeGeometry(1.5,2.4,4),M.white);
@@ -406,7 +413,7 @@ var cart=new THREE.Group();
   vendor.position.set(0,2.9,0); cart.add(vendor);
   var vh=new THREE.Mesh(new THREE.SphereGeometry(0.34,10,8),new THREE.MeshLambertMaterial({color:0xc98f68}));
   vh.position.set(0,3.85,0); cart.add(vh);
-  cart.position.set(0,0,17); world.add(cart);
+  cart.position.set(0,0,24); world.add(cart);
 })();
 
 // marker ring
@@ -423,12 +430,12 @@ blob.rotation.x=-Math.PI/2; blob.position.y=0.08; world.add(blob);
 var S={
   started:false,paused:false,
   mode:'foot',           // foot | ride
-  pos:new THREE.Vector3(0,0,27),
+  pos:new THREE.Vector3(0,0,33),
   heading:Math.PI,
   speed:0,
   camYaw:0,camPitch:0.30,
   carrying:false,
-  target:new THREE.Vector3(0,0,17),   // cart
+  target:new THREE.Vector3(0,0,24),   // cart
   targetKind:'cart',                   // cart | customer
   customer:null,
   trips:0,level:1,
@@ -790,7 +797,7 @@ function frame(now){
 /* ===================== boot ===================== */
 function boot(){
   man.position.copy(S.pos);
-  scooter.position.set(7,0,14);
+  scooter.position.set(12,0,26);
   scooter.rotation.y=Math.PI;
   S.customer=null;
   updateStats();
@@ -804,7 +811,6 @@ document.getElementById('go').addEventListener('click',function(){
   document.getElementById('start').classList.add('hide');
   S.started=true;
   boot();
-  toast('روح لعم وحيد — العلامة الدهبية',2200);
 });
 
 if('ontouchstart' in window||/touch=1/.test(location.search)){
