@@ -310,7 +310,7 @@ function palm(x,z){
   }
   g.position.set(x,0,z); world.add(g);
 }
-for(var t=0;t<70;t++){
+for(var t=0;t<44;t++){
   var tx=rnd(-130,220), tz=rnd(-130,200);
   var nearRoad=ROADS.some(function(r){return Math.abs(tx-r)<12||Math.abs(tz-r)<12;});
   if(nearRoad&&Math.abs(tx)<300) palm(tx,tz);
@@ -332,7 +332,7 @@ function makeCar(){
   });
   return g;
 }
-for(var ci=0;ci<26;ci++){
+for(var ci=0;ci<20;ci++){
   var car=makeCar(); world.add(car);
   var axis=Math.random()<0.5?'x':'z';
   var road=pick(ROADS);
@@ -415,7 +415,7 @@ var S={
   pos:new THREE.Vector3(0,0,27),
   heading:Math.PI,
   speed:0,
-  camYaw:0,camPitch:0.34,
+  camYaw:0,camPitch:0.42,
   carrying:false,
   target:new THREE.Vector3(0,0,17),   // cart
   targetKind:'cart',                   // cart | customer
@@ -683,8 +683,10 @@ function updateTraffic(dt){
 
 function updateCamera(dt){
   var p=S.pos;
-  var dist=camMode===0?(S.mode==='ride'?11:8):(camMode===1?15:5);
-  var height=camMode===0?4.6:(camMode===1?9:3.2);
+  var portrait=(window.innerHeight>window.innerWidth*1.25);
+  var base=camMode===0?(S.mode==='ride'?12:9.5):(camMode===1?17:6);
+  var dist=base*(portrait?1.22:1);
+  var height=camMode===0?4.2:(camMode===1?9:3.2);
   var cy=Math.cos(S.camPitch), sy=Math.sin(S.camPitch);
   var tx=p.x+Math.sin(S.camYaw)*dist*cy;
   var tz=p.z+Math.cos(S.camYaw)*dist*cy;
