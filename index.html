@@ -132,20 +132,18 @@ var canvas=document.getElementById('c');
 var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
 renderer.setSize(window.innerWidth,window.innerHeight,false);
-renderer.outputEncoding=THREE.sRGBEncoding;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.05;
+
 
 var scene=new THREE.Scene();
-scene.background=new THREE.Color(0xbcd4e6);
-scene.fog=new THREE.Fog(0xc4d8e8,150,520);
+scene.background=new THREE.Color(0x9fc4e0);
+scene.fog=new THREE.Fog(0xb6d0e4,190,560);
 
 var camera=new THREE.PerspectiveCamera(62,window.innerWidth/window.innerHeight,0.5,1200);
 
-var hemi=new THREE.HemisphereLight(0xd6ecff,0x8d7f62,0.62); scene.add(hemi);
-var sun=new THREE.DirectionalLight(0xffe9c4,0.95);
+var hemi=new THREE.HemisphereLight(0xd6ecff,0x8d7f62,0.5); scene.add(hemi);
+var sun=new THREE.DirectionalLight(0xffe9c4,0.85);
 sun.position.set(90,150,70); scene.add(sun);
-scene.add(new THREE.AmbientLight(0xffffff,0.1));
+scene.add(new THREE.AmbientLight(0xffffff,0.18));
 
 window.addEventListener('resize',function(){
   renderer.setSize(window.innerWidth,window.innerHeight,false);
